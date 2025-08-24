@@ -1,0 +1,30 @@
+{
+  "image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu24.04",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/nvidia-cuda:2": {
+      "cudaVersion": "12.9",
+      "installCudnn": true,
+      "installCudnnDev": true,
+      "installToolkit": true
+    },
+    "ghcr.io/devcontainers-extra/features/starship:1": {}
+  },
+  "runArgs": ["--gpus", "all"],
+  "hostRequirements": {
+    "gpu": "optional"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "charliermarsh.ruff",
+        "detachhead.basedpyright",
+        "fill-labs.dependi",
+        "markis.code-coverage",
+        "ms-python.python",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  },
+  "postCreateCommand": ".devcontainer/postCreate.sh"
+}
